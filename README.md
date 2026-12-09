@@ -4,6 +4,10 @@ A small, 90s-style landing page for the naxaylabs Tailscale share. It greets vis
 shows the IP address and browser they're connecting with, and links to the services
 on the share (Jellyfin, Navidrome).
 
+> **Note:** this is for an internal project, so it might not make much sense out of
+> context. It's the landing page of a reverse proxy container that's shared with my
+> friends, and it's there to make the shared services easier to remember.
+
 It started life as a Microsoft FrontPage page and was later rebuilt as a responsive
 HTML page that keeps the original look.
 
