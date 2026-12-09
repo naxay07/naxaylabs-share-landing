@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>naxaylabs-share</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: #000;
+    background: #E0DAB8 url("images/parchment.jpg");
+    font-family: "Book Antiqua", Palatino, "Palatino Linotype", "Times New Roman", serif;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  main {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3rem) 16px;
+  }
+
+  h1 {
+    margin: 0 0 .25em;
+    /* Papyrus has no "ş" glyph; the browser borrows it from the next font */
+    font-family: Papyrus, "Book Antiqua", Palatino, serif;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: normal;
+    line-height: 1.15;
+  }
+
+  p { margin: .5em 0; }
+
+  .client-ip {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    color: #1f7a1f;
+    overflow-wrap: anywhere;
+  }
+
+  h2 { margin: 1.5em 0 .75em; line-height: 0; }
+  h2 img { width: 338px; max-width: 100%; height: auto; }
+
+  .services {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background: rgba(255, 255, 240, .35);
+  }
+
+  .services th,
+  .services td {
+    padding: .6em .9em;
+    border: 1px solid #8a7a50;
+    vertical-align: top;
+  }
+
+  .services th { width: 30%; font-weight: bold; }
+
+  /* Narrow screens: stack name above description */
+  @media (max-width: 480px) {
+    .services, .services tbody, .services tr, .services th, .services td {
+      display: block;
+      width: 100%;
+    }
+    .services tr { border: 1px solid #8a7a50; margin-bottom: .75em; }
+    .services th, .services td { border: 0; }
+    .services th { padding-bottom: 0; }
+  }
+
+  footer {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 16px 1.5rem;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 1rem 0;
+  }
+
+  /* Classic 88x31 buttons: keep them crisp, never stretched */
+  .badges img { width: 88px; height: 31px; image-rendering: pixelated; }
+
+  .user-agent {
+    font-size: .75rem;
+    color: #4a4330;
+    overflow-wrap: anywhere;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>naxaylabs'a hoş geldiniz</h1>
+  <p>Tailscale share</p>
+  <p>Şu anda şuradan bağlanıyorsunuz:</p>
+  <p class="client-ip" id="client-ip">{{.ClientIP}}</p>
+
+  <h2><img src="images/mevcut-servisler.gif" width="338" height="75" alt="Mevcut servisler:"></h2>
+  <!--
+    SERVICE LINKS: filled in (https://<app>.share.naxay07.com via Caddy on naxaylabs-share).
+    Each service name below should become a link to that service on the tailnet.
+    How to fill one in:
+      - Wrap the name in the <th> in an anchor, e.g.
+          <th scope="row"><a href="http://HOST:PORT/">Jellyfin</a></th>
+      - HOST: the server's Tailscale MagicDNS name (e.g. machine.tailnet-name.ts.net)
+        or its 100.x.x.x address. Ask the owner; do not guess.
+      - Use https:// only if the service actually has a TLS cert (e.g. via `tailscale cert`
+        or a Caddy reverse proxy); otherwise http://.
+      - If Caddy reverse-proxies a service under a path or subdomain, link to that instead
+        of the raw port.
+      - Leave the existing link colours to the theme (no inline styles needed).
+    Caddy serves this file with `templates` on: never write double curly braces
+    anywhere in this file (comments included) unless it is meant as a Caddy template.
+  -->
+  <table class="services">
+    <tr>
+      <th scope="row"><a href="https://jellyfin.share.naxay07.com/">Jellyfin</a></th>
+      <td>Medya sunucusu, anime, film, konserler</td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://navidrome.share.naxay07.com/">Navidrome</a></th>
+      <td>Müzik sunucusu</td>
+    </tr>
+  </table>
+</main>
+<footer>
+  <div class="badges">
+    <img src="images/frontpage.gif" width="88" height="31" alt="Microsoft FrontPage">
+    <img src="images/made-with-claude.png" width="88" height="31" alt="Made with Claude">
+  </div>
+  <!-- Caddy fills in the visitor's User-Agent header; "| html" escapes it so a crafted UA can't inject markup. -->
+  <p class="user-agent">Şu tarayıcıyla bağlanıyorsunuz:<br>{{.Req.Header.Get "User-Agent" | html}}</p>
+</footer>
+</body>
+</html>
